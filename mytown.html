@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100e0d">
+
+<title>My Town — Jack Ferver</title>
+<meta name="description" content="My Town, written, choreographed, and performed by Jack Ferver. Scenic design, music, and video by Jeremy Jacob.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="site.css">
+
+<style>
+/* ============================================================
+   MY TOWN — PAGE-SPECIFIC OVERRIDES
+============================================================ */
+
+.mytown-page {
+    --project-gutter: clamp(22px, 5vw, 82px);
+}
+
+.mytown-page main {
+    padding-top: var(--nav-height, 82px);
+}
+
+/* OPENING HERO */
+
+.mytown-page .project-opening {
+    position: relative;
+    isolation: isolate;
+    min-height: min(790px, calc(100svh - var(--nav-height, 82px)));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: clamp(32px, 5vw, 72px) var(--project-gutter) clamp(35px, 5vw, 68px);
+    background-color: #100e0d;
+    background-image: url("images/dots-medium.svg");
+    background-size: 28px 28px;
+}
+
+.mytown-page .project-opening-top,
+.mytown-page .project-opening-bottom,
+.mytown-page .project-opening h1 {
+    position: relative;
+    z-index: 1;
+}
+
+.mytown-page .project-opening-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.mytown-page .project-opening-meta {
+    display: flex;
+    gap: 28px;
+    text-align: right;
+}
+
+.mytown-page .project-opening h1 {
+    width: 100%;
+    margin: auto 0;
+    padding: clamp(65px, 10vh, 120px) 0;
+    font-family: var(--serif);
+    font-size: clamp(100px, 19vw, 280px);
+    font-weight: 400;
+    line-height: .70;
+    letter-spacing: -.075em;
+}
+
+.mytown-page .project-opening h1 span {
+    display: block;
+}
+
+.mytown-page .project-opening h1 span:last-child {
+    padding-left: clamp(35px, 13vw, 200px);
+}
+
+.mytown-page .project-opening-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+}
+
+.mytown-page .project-opening-bottom p {
+    max-width: 430px;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(22px, 3vw, 38px);
+    line-height: 1.05;
+}
+
+.mytown-page .project-number {
+    text-align: right;
+}
+
+/* OPENING IMAGE */
+
+.mytown-page .project-media-section {
+    padding: 0 var(--project-gutter);
+    background-image: url("images/dots-sparse.svg");
+    background-size: 42px 42px;
+}
+
+.mytown-page .project-media-opening {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--black-raised);
+}
+
+.mytown-page .project-media-opening img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.mytown-page .project-media-caption {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0 0;
+}
+
+/* INFORMATION */
+
+.mytown-page .project-information {
+    padding-top: clamp(90px, 12vw, 160px);
+    padding-bottom: clamp(70px, 8vw, 110px);
+    background-image: url("images/dots-dense.svg");
+    background-size: 18px 18px;
+}
+
+.mytown-page .project-information-heading h2 {
+    margin-top: clamp(45px, 7vw, 90px);
+}
+
+.mytown-page .project-description {
+    max-width: 680px;
+    margin-left: auto;
+}
+
+.mytown-page .project-description p {
+    margin-bottom: 25px;
+}
+
+.mytown-page .project-description-lead {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.08;
+}
+
+/* IMAGE ARCHIVE */
+
+.mytown-page .project-image-section {
+    padding-top: clamp(80px, 10vw, 130px);
+    padding-bottom: clamp(90px, 12vw, 150px);
+    background-image: url("images/dots-medium.svg");
+    background-size: 28px 28px;
+}
+
+.mytown-page .project-image-section .section-head {
+    margin-bottom: 0;
+}
+
+.mytown-page .project-image-section .section-head > div {
+    flex: 1;
+}
+
+.mytown-page .project-image-section .section-head .section-marker {
+    margin-bottom: 0;
+}
+
+.mytown-page .project-gallery {
+    display: flex;
+    flex-direction: row;
+    gap: clamp(14px, 2vw, 28px);
+    width: 100vw;
+    margin: clamp(30px, 4vw, 50px) 0 0 calc(50% - 50vw);
+    padding: 12px 12vw 24px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.mytown-page .project-gallery::-webkit-scrollbar { display: none; }
+
+.mytown-page .project-gallery:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: -2px;
+}
+
+.mytown-page .gallery-image {
+    position: relative;
+    display: flex;
+    flex: 0 0 min(76vw, 1000px);
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    opacity: .46;
+    transform: scale(.96);
+    scroll-snap-align: center;
+    transition: opacity .45s ease, transform .65s cubic-bezier(.2,.75,.2,1);
+}
+
+.mytown-page .gallery-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--black-raised);
+    transition: transform 1s cubic-bezier(.2,.75,.2,1);
+}
+
+.mytown-page .gallery-image figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 14px;
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1.5;
+    letter-spacing: .1em;
+    color: var(--stone);
+}
+
+.mytown-page .gallery-image.is-active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.mytown-page .gallery-image.is-active img {
+    transform: scale(1.015);
+}
+
+.mytown-page .project-carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 5px;
+}
+
+.mytown-page .project-carousel-count {
+    min-width: 54px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .1em;
+    color: var(--stone);
+    text-align: center;
+}
+
+.mytown-page .project-carousel-button {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid var(--line-dark);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--paper);
+    font: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color .25s ease, border-color .25s ease, background-color .25s ease;
+}
+
+.mytown-page .project-carousel-button:hover,
+.mytown-page .project-carousel-button:focus-visible {
+    border-color: var(--paper-muted);
+    background-color: rgba(229, 222, 209, .08);
+    color: var(--paper);
+}
+
+.mytown-page .project-carousel-button:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 3px;
+}
+
+/* INTERLUDE */
+
+.mytown-page .project-interlude {
+    margin-top: 0;
+    margin-bottom: 0;
+    background-image: url("images/dots-sparse.svg");
+    background-size: 42px 42px;
+}
+
+/* CREDITS / PRESS / HISTORY */
+
+.mytown-page .project-credits {
+    padding-top: clamp(85px, 10vw, 130px);
+    padding-bottom: clamp(100px, 14vw, 180px);
+    background-image: url("images/dots-medium.svg");
+    background-size: 28px 28px;
+}
+
+.mytown-page .project-credits-content {
+    max-width: 1000px;
+    margin-left: auto;
+}
+
+.mytown-page .project-credits-content > h2,
+.mytown-page .project-press > h2,
+.mytown-page .project-performance-history > h2 {
+    margin: 0 0 48px;
+}
+
+.mytown-page .project-press,
+.mytown-page .project-performance-history {
+    margin-top: clamp(80px, 9vw, 120px);
+}
+
+.mytown-page .project-press > .section-marker,
+.mytown-page .project-performance-history > .section-marker {
+    margin-bottom: 35px;
+}
+
+.mytown-page .project-credit-list {
+    border-top: 1px solid rgba(229, 222, 209, .25);
+}
+
+.mytown-page .project-credit-row {
+    display: grid;
+    grid-template-columns: minmax(180px, .8fr) minmax(0, 1.6fr);
+    gap: 35px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(229, 222, 209, .17);
+}
+
+.mytown-page .project-credit-row > span {
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1.6;
+    letter-spacing: .1em;
+    color: var(--stone);
+}
+
+.mytown-page .project-credit-row > strong {
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.65;
+    font-weight: 400;
+    color: var(--paper);
+}
+
+.mytown-page .project-credit-row strong a {
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 4px;
+    transition: color .25s ease;
+}
+
+.mytown-page .project-credit-row strong a:hover,
+.mytown-page .project-credit-row strong a:focus-visible {
+    color: #d1a39a;
+    text-decoration: underline;
+}
+
+.mytown-page .project-credit-row strong em {
+    display: block;
+    margin-top: 7px;
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--paper-muted);
+}
+
+.mytown-page .project-press-list {
+    margin-top: 45px;
+}
+
+.mytown-page .project-press-list .project-credit-row {
+    padding: 13px 0;
+}
+
+.mytown-page .project-press-list .project-credit-row > strong {
+    font-size: 12px;
+}
+
+.mytown-page .project-navigation {
+    margin-top: 0;
+    background-image: url("images/dots-dense.svg");
+    background-size: 18px 18px;
+}
+
+.mytown-page .footer {
+    background-image: url("images/dots-sparse.svg");
+    background-size: 42px 42px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .mytown-page .project-information {
+        padding-top: 78px;
+        padding-bottom: 60px;
+    }
+
+    .mytown-page .project-image-section {
+        padding-top: 70px;
+        padding-bottom: 80px;
+    }
+
+    .mytown-page .project-image-section .section-head {
+        margin-bottom: 0;
+    }
+
+    .mytown-page .project-gallery {
+        margin-top: 28px;
+    }
+
+    .mytown-page .project-credits {
+        padding-top: 78px;
+    }
+
+    .mytown-page .gallery-image {
+        flex-basis: 84vw;
+    }
+
+    .mytown-page .project-opening {
+        min-height: min(720px, calc(100svh - 72px));
+        padding-top: 28px;
+        padding-bottom: 30px;
+    }
+
+    .mytown-page .project-opening-top {
+        gap: 14px;
+    }
+
+    .mytown-page .project-opening-meta {
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    .mytown-page .project-opening h1 {
+        font-size: clamp(90px, 23vw, 160px);
+        padding: 70px 0;
+    }
+
+    .mytown-page .project-opening h1 span:last-child {
+        padding-left: 9vw;
+    }
+
+    .mytown-page .project-opening-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .mytown-page .project-number {
+        text-align: left;
+    }
+
+    .mytown-page .project-media-opening {
+        aspect-ratio: 4 / 5;
+    }
+
+    .mytown-page .project-credit-row {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 18px 0;
+    }
+
+    .mytown-page .project-press,
+    .mytown-page .project-performance-history {
+        margin-top: 85px;
+    }
+}
+
+@media (max-width: 420px) {
+    .mytown-page .project-opening h1 {
+        font-size: 23vw;
+    }
+
+    .mytown-page .project-gallery {
+        padding-right: 7vw;
+        padding-left: 7vw;
+    }
+
+    .mytown-page .gallery-image {
+        flex-basis: 88vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mytown-page .gallery-image,
+    .mytown-page .gallery-image img {
+        transition: none;
+    }
+
+    .mytown-page .project-gallery { scroll-behavior: auto; }
+}
+
+</style>
+</head>
+
+<body class="project-page mytown-page">
+
+<main>
+
+    <!-- PROJECT OPENING -->
+
+    <section class="project-opening">
+
+        <div class="project-opening-top">
+
+            <div class="section-marker">
+                <span>01</span>
+                <span>SELECTED WORKS</span>
+            </div>
+
+            <div class="project-opening-meta">
+                <span>NEW YORK / UNITED STATES</span>
+                <span>2025</span>
+            </div>
+
+        </div>
+
+        <h1>
+            <span>My</span>
+            <span>Town.</span>
+        </h1>
+
+        <div class="project-opening-bottom">
+
+            <p>
+                A queer departure from Thornton Wilder's <em>Our Town</em>.
+            </p>
+
+            <span class="project-number">
+                JACK FERVER / PERFORMANCE / 2025
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT IMAGE -->
+
+    <section class="project-media-section">
+
+        <div class="project-media project-media-opening">
+
+            <img
+                src="https://images.squarespace-cdn.com/content/v1/67fb991ef80390654b714865/1744541989245-5TNP4JD74BRZWWM93U21/JACKFERVER.jpg"
+                alt="Jack Ferver in My Town"
+                loading="eager"
+            >
+
+        </div>
+
+        <div class="project-media-caption">
+            <span>MY TOWN</span>
+            <span>PROJECT / 001</span>
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT INFORMATION -->
+
+    <section class="section project-information">
+
+        <div class="project-information-heading">
+
+            <div class="section-marker">
+                <span>01</span>
+                <span>ABOUT THE WORK</span>
+            </div>
+
+            <h2>
+                A queer<br>
+                departure<br>
+                from <em>Our Town.</em>
+            </h2>
+
+        </div>
+
+        <div class="project-description">
+
+            <p class="project-description-lead">
+                A small town becomes a portal into questions of self-expression, collective agency, and the geography of queer experience.
+            </p>
+
+            <p>
+                In choreographer and theater director Jack Ferver's <em>My Town</em>, the small town is a portal that provides special access into questions of self-expression and collective agency. Set loosely in an area of upstate New York, the work considers the queer experience outside urban metropoles, and the ways physical geography marks the interior terrains of the mind.
+            </p>
+
+            <p>
+                Described by Ferver as an exploration of “the disappearance of the femme,” <em>My Town</em> takes a queer departure from Thornton Wilder's <em>Our Town</em>, in which the female protagonist Emily passes away.
+            </p>
+
+            <p>
+                The work is informed by the experience of building an art practice in New York City, Ferver's upbringing in a small town in Wisconsin, and early familial tragedy. Moving through tragicomic moments of violence, sexuality, and loss, the performance shifts between choreography and theatrical sketches, balancing its darker subjects with playfulness and self-awareness.
+            </p>
+
+            <p>
+                Video by Jeremy Jacob frames and interacts with the performance, allowing scenes to melt into one another like fragments of a dream.
+            </p>
+
+            <div class="project-meta">
+
+                <div class="project-meta-item">
+                    <span>WORK</span>
+                    <strong>My Town</strong>
+                </div>
+
+                <div class="project-meta-item">
+                    <span>YEAR</span>
+                    <strong>2025</strong>
+                </div>
+
+                <div class="project-meta-item">
+                    <span>FORM</span>
+                    <strong>Performance</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTION IMAGERY -->
+
+    <section class="section project-image-section">
+
+        <div class="section-head">
+            <div>
+                <div class="section-marker">
+                    <span>02</span>
+                    <span>IMAGE ARCHIVE</span>
+                </div>
+
+            </div>
+
+            <div class="project-carousel-controls" aria-label="Image carousel controls">
+                <button class="project-carousel-button" type="button" data-carousel-prev aria-label="Previous image">←</button>
+                <span class="project-carousel-count" data-carousel-count aria-live="polite">01 / 03</span>
+                <button class="project-carousel-button" type="button" data-carousel-next aria-label="Next image">→</button>
+            </div>
+        </div>
+
+        <div class="project-gallery" data-carousel-track role="region" aria-roledescription="carousel" aria-label="My Town production photographs" tabindex="0">
+
+            <figure class="gallery-image is-active" data-carousel-slide>
+                <img
+                    src="images/mytown_01.jpg"
+                    alt="My Town — production photograph"
+                    loading="lazy"
+                >
+                <figcaption><span>01</span></figcaption>
+            </figure>
+
+            <figure class="gallery-image" data-carousel-slide>
+                <img
+                    src="images/mytown_02.jpg"
+                    alt="My Town — production photograph"
+                    loading="lazy"
+                >
+                <figcaption><span>02</span></figcaption>
+            </figure>
+
+            <figure class="gallery-image" data-carousel-slide>
+                <img
+                    src="images/MYTOWN1.webp"
+                    alt="Jack Ferver performing My Town"
+                    loading="lazy"
+                >
+                <figcaption><span>03</span></figcaption>
+            </figure>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT INTERRUPTION -->
+
+    <section class="project-interlude">
+
+        <div class="project-interlude-top">
+            NOTES ON THE WORK
+        </div>
+
+        <h2>
+            The familiar<br>
+            is not always<br>
+            <em>innocent.</em>
+        </h2>
+
+        <div class="project-interlude-bottom">
+            <span>MY TOWN / JACK FERVER</span>
+            <span>PERFORMANCE / 2025</span>
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT CREDITS -->
+
+    <section class="section project-credits">
+
+        <div class="section-marker">
+            <span>03</span>
+            <span>PROJECT INFORMATION</span>
+        </div>
+
+        <div class="project-credits-content">
+
+            <h2>Credits.</h2>
+
+            <div class="project-credit-list">
+
+                <div class="project-credit-row">
+                    <span>WRITING / CHOREOGRAPHY / PERFORMANCE</span>
+                    <strong>Jack Ferver</strong>
+                </div>
+
+                <div class="project-credit-row">
+                    <span>SCENIC DESIGN / MUSIC / VIDEO</span>
+                    <strong>Jeremy Jacob</strong>
+                </div>
+
+            </div>
+
+
+            <!-- PRESS QUOTES -->
+
+            <div class="project-press">
+
+                <div class="section-marker">
+                    <span>04</span>
+                    <span>SELECTED PRESS</span>
+                </div>
+
+                <h2>In the press.</h2>
+
+                <div class="project-credit-list">
+
+                    <div class="project-credit-row">
+                        <span>THE NEW YORK TIMES</span>
+                        <strong>
+                            “The show is a feat of constant story telling and choreography. A raw and exacting piece of dance-theater that looks at small-town life. But instead of pulling out its sweetness, Ferver explores a more haunting side of existence.”
+                            <em>— Gia Kourlas, <a href="https://www.nytimes.com/2025/11/20/arts/dance/jack-ferver-reimagined-our-town.html" target="_blank" rel="noopener noreferrer">The New York Times ↗</a></em>
+                        </strong>
+                    </div>
+
+                    <div class="project-credit-row">
+                        <span>THE DANCE ENTHUSIAST</span>
+                        <strong>
+                            “Meticulous descriptions paint pictures like containers—mapping out the streets and buildings of this town or that—that they methodically fill to overflowing with the fleshy mess of experience and its attendant psychological vortex.”
+                            <em>— Sarah Cecilia Bukowski, <a href="https://www.dance-enthusiast.com/features/impressions-reviews/view/Jack-Ferver-My-town-Skirball" target="_blank" rel="noopener noreferrer">The Dance Enthusiast ↗</a></em>
+                        </strong>
+                    </div>
+
+                    <div class="project-credit-row">
+                        <span>THEATRE BEYOND BROADWAY</span>
+                        <strong>
+                            “My Town, Ferver’s sinuous, queer, one-person fantasia on Thornton Wilder’s Our Town, a work that treats small-town Americana not as a quaint postcard but as a darkling mirror.”
+                            <em>— Tony Marinelli, <a href="https://www.theatrebeyondbroadway.com/reviews/jack-ferver-my-town" target="_blank" rel="noopener noreferrer">Theatre Beyond Broadway ↗</a></em>
+                        </strong>
+                    </div>
+
+                    <div class="project-credit-row">
+                        <span>ALL ARTS</span>
+                        <strong>
+                            “It’s amazing how many characters Ferver brings to the stage during this time, and how, in doing so, time is layered and collapsed.”
+                            <em>— Brit Stigler, <a href="https://www.allarts.org/2025/11/dutch-national-jack-ferver-complexions/" target="_blank" rel="noopener noreferrer">ALL ARTS ↗</a></em>
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="project-press-list">
+
+                    <div class="project-credit-row">
+                        <span>DECEMBER 06, 2025</span>
+                        <strong><a href="https://www.theatrebeyondbroadway.com/reviews/jack-ferver-my-town" target="_blank" rel="noopener noreferrer">Theatre Beyond Broadway ↗</a></strong>
+                    </div>
+
+                    <div class="project-credit-row">
+                        <span>DECEMBER 01, 2025</span>
+                        <strong><a href="https://www.dance-enthusiast.com/features/impressions-reviews/view/Jack-Ferver-My-town-Skirball" target="_blank" rel="noopener noreferrer">The Dance Enthusiast ↗</a></strong>
+                    </div>
+
+                    <div class="project-credit-row">
+                        <span>NOVEMBER 23, 2025</span>
+                        <strong><a href="https://www.allarts.org/2025/11/dutch-national-jack-ferver-complexions/" target="_blank" rel="noopener noreferrer">ALL ARTS ↗</a></strong>
+                    </div>
+
+                    <div class="project-credit-row">
+                        <span>NOVEMBER 20, 2025</span>
+                        <strong><a href="https://www.nytimes.com/2025/11/20/arts/dance/jack-ferver-reimagined-our-town.html" target="_blank" rel="noopener noreferrer">The New York Times ↗</a></strong>
+                    </div>
+
+                    <div class="project-credit-row">
+                        <span>NOVEMBER 20, 2025</span>
+                        <strong><a href="https://thequeerreview.com/2025/11/20/interview-jack-ferver-on-their-latest-dance-theatre-work-my-town/" target="_blank" rel="noopener noreferrer">The Queer Review ↗</a></strong>
+                    </div>
+
+                    <div class="project-credit-row">
+                        <span>SEPTEMBER 04, 2025</span>
+                        <strong><a href="https://www.nytimes.com/2025/09/04/arts/fall-entertainment-recommendations.html" target="_blank" rel="noopener noreferrer">The New York Times ↗</a></strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFORMANCE HISTORY -->
+
+            <div class="project-performance-history">
+
+                <div class="section-marker">
+                    <span>05</span>
+                    <span>PERFORMANCE HISTORY</span>
+                </div>
+
+                <h2>Performances.</h2>
+
+                <div class="project-credit-list">
+
+                    <div class="project-credit-row">
+                        <span>2025 / WORLD PREMIERE</span>
+                        <strong>
+                            Curtis R. Priem Experimental Media and Performing Arts Center (EMPAC)<br>
+                            Troy, New York
+                        </strong>
+                    </div>
+
+                    <div class="project-credit-row">
+                        <span>2025 / NEW YORK PREMIERE</span>
+                        <strong>
+                            NYU Skirball Center for the Performing Arts<br>
+                            New York, New York
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT NAVIGATION -->
+
+    <nav class="project-navigation">
+
+        <a href="index.html#works" class="project-nav-item">
+
+            <span class="project-nav-label">BACK TO INDEX</span>
+
+            <span class="project-nav-title">
+                All Works
+            </span>
+
+        </a>
+
+        <a href="nowhereapparent.html" class="project-nav-item">
+
+            <span class="project-nav-label">NEXT WORK / 02</span>
+
+            <span class="project-nav-title">
+                Nowhere Apparent
+            </span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <span>JACK FERVER</span>
+
+        <span>WRITER / PERFORMER / CHOREOGRAPHER</span>
+
+        <span>NEW YORK</span>
+
+        <span>© <span id="currentYear"></span></span>
+
+    </footer>
+
+</main>
+
+<script src="navigation.js"></script>
+<script src="site.js"></script>
+
+</body>
+</html>

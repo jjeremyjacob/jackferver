@@ -1,0 +1,967 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+
+<title>Jack Ferver — Selected Works</title>
+<meta name="description" content="Selected works by Jack Ferver, including performance, choreography, film and video.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+:root {
+  --black: #101010;
+  --black-2: #171717;
+  --black-3: #222222;
+  --white: #f1f1ef;
+  --gray: #858585;
+  --gray-2: #555;
+  --red: #e33138;
+
+  --futura: "Montserrat", "Century Gothic", Futura, sans-serif;
+  --heavy: "Archivo Black", "Arial Black", sans-serif;
+  --condensed: "Barlow Condensed", sans-serif;
+  --mono: "DM Mono", monospace;
+
+  --gutter: clamp(20px, 3.5vw, 60px);
+  --nav-height: 66px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--black);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--futura);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+/* PAGE */
+
+.page {
+  padding: 0 var(--gutter);
+}
+
+.works-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: clamp(55px, 9vw, 125px) 0 45px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.section-marker {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font: 10px var(--mono);
+  color: var(--gray);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.section-marker span:first-child {
+  color: var(--red);
+}
+
+.works-heading h1 {
+  margin: 30px 0 0;
+  font-family: var(--heavy);
+  font-size: clamp(72px, 14vw, 190px);
+  line-height: .78;
+  letter-spacing: -.09em;
+  text-transform: uppercase;
+}
+
+.works-heading h1 span {
+  color: var(--red);
+}
+
+.heading-meta {
+  text-align: right;
+  font: 10px/1.9 var(--mono);
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+/* ARCHIVE LAYOUT */
+
+.archive {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, .8fr);
+  gap: clamp(28px, 5vw, 80px);
+  padding: 55px 0 100px;
+  align-items: start;
+}
+
+/* PROJECT PRESENTATION */
+
+.presentation {
+  position: sticky;
+  top: 30px;
+  min-width: 0;
+}
+
+.presentation-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+  font: 10px var(--mono);
+  color: var(--gray);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.presentation-top .active-number {
+  color: var(--red);
+}
+
+.artwork {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-top: 15px;
+  background: #202020;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.artwork img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity .35s ease, transform .7s ease;
+}
+
+.artwork:hover img {
+  transform: scale(1.025);
+}
+
+.artwork.no-image {
+  background: linear-gradient(135deg, #242424 0%, #111 55%, #303030 100%);
+}
+
+.artwork.no-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 7px,
+    rgba(255,255,255,.025) 8px
+  );
+  z-index: -1;
+}
+
+.artwork-graphic {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 4vw, 55px);
+  overflow: hidden;
+}
+
+.artwork-graphic .graphic-number {
+  font: 11px var(--mono);
+  color: var(--red);
+  letter-spacing: .15em;
+}
+
+.artwork-graphic .graphic-title {
+  font-family: var(--heavy);
+  font-size: clamp(40px, 8vw, 112px);
+  line-height: .78;
+  letter-spacing: -.09em;
+  text-transform: uppercase;
+  max-width: 95%;
+  overflow-wrap: anywhere;
+}
+
+.artwork-graphic .graphic-title span {
+  display: block;
+  color: var(--red);
+}
+
+.artwork-graphic .graphic-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  font: 9px var(--mono);
+  color: rgba(255,255,255,.55);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.artwork-graphic .graphic-mark {
+  position: absolute;
+  right: -8%;
+  top: 8%;
+  font-family: var(--heavy);
+  font-size: clamp(180px, 30vw, 420px);
+  line-height: .7;
+  color: rgba(255,255,255,.035);
+  z-index: -1;
+  transform: rotate(-8deg);
+}
+
+.artwork-overlay {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 50px 22px 18px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  background: linear-gradient(transparent, rgba(0,0,0,.7));
+  font: 10px var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.artwork-overlay span:first-child {
+  color: white;
+}
+
+.artwork-overlay span:last-child {
+  color: rgba(255,255,255,.65);
+}
+
+.project-information {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 25px;
+  padding: 25px 0 0;
+  border-top: 1px solid rgba(255,255,255,.2);
+  margin-top: 15px;
+}
+
+.project-information h2 {
+  margin: 0;
+  font-family: var(--heavy);
+  font-size: clamp(28px, 4vw, 58px);
+  line-height: .95;
+  letter-spacing: -.065em;
+  text-transform: uppercase;
+}
+
+.project-description {
+  max-width: 470px;
+  margin: 17px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #aaa;
+}
+
+.project-information-right {
+  text-align: right;
+  font: 10px/1.9 var(--mono);
+  color: var(--gray);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.project-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  padding: 12px 15px;
+  background: var(--red);
+  color: white;
+  font: 10px var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: background .2s;
+}
+
+.project-action:hover {
+  background: white;
+  color: var(--black);
+}
+
+/* PROJECT LIST */
+
+.list-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0 13px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+  font: 10px var(--mono);
+  color: var(--gray);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) 20px;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 75px;
+  padding: 12px 5px;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+  background: transparent;
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+  transition: padding .25s, background .25s;
+}
+
+.project-item:hover {
+  padding-left: 13px;
+  background: rgba(255,255,255,.045);
+}
+
+.project-item.active {
+  background: var(--red);
+  padding-left: 13px;
+}
+
+.project-item .num {
+  font: 10px var(--mono);
+  color: var(--gray);
+}
+
+.project-item.active .num,
+.project-item:hover .num {
+  color: rgba(255,255,255,.8);
+}
+
+.project-name {
+  display: block;
+  font-size: clamp(13px, 1.25vw, 17px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+
+.project-year {
+  display: block;
+  margin-top: 5px;
+  font: 9px var(--mono);
+  color: var(--gray);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.project-item.active .project-year,
+.project-item:hover .project-year {
+  color: rgba(255,255,255,.75);
+}
+
+.project-item .arrow {
+  font-size: 15px;
+  color: var(--gray);
+  transition: transform .2s;
+}
+
+.project-item:hover .arrow,
+.project-item.active .arrow {
+  color: white;
+  transform: translate(2px,-2px);
+}
+
+/* FOOTER */
+
+.archive-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,.2);
+  font: 10px var(--mono);
+  color: var(--gray);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.archive-footer strong {
+  color: var(--red);
+  font-weight: 400;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .archive {
+    grid-template-columns: 1fr;
+  }
+
+  .presentation {
+    position: relative;
+    top: auto;
+  }
+
+  .artwork {
+    aspect-ratio: 16 / 10;
+  }
+
+  .project-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+
+  .project-item {
+    min-height: 75px;
+  }
+}
+
+@media (max-width: 550px) {
+  .works-heading {
+    padding-top: 65px;
+    align-items: start;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .works-heading h1 {
+    font-size: 20vw;
+  }
+
+  .heading-meta {
+    text-align: left;
+  }
+
+  .archive {
+    padding-top: 30px;
+  }
+
+  .artwork {
+    aspect-ratio: 4 / 3;
+  }
+
+  .project-information {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .project-information-right {
+    text-align: left;
+  }
+
+  .project-list {
+    grid-template-columns: 1fr;
+  }
+
+  .project-item {
+    min-height: 68px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SHARED NAVIGATION -->
+<div id="sharedNavigation"></div>
+
+<main class="page">
+
+  <section class="works-heading">
+    <div>
+      <div class="section-marker">
+        <span>01</span>
+        <span>Selected Works / Archive</span>
+      </div>
+      <h1>THE<br><span>WORK.</span></h1>
+    </div>
+
+    <div class="heading-meta">
+      Performance<br>
+      Choreography<br>
+      Film / Video<br>
+      2007 — 2026
+    </div>
+  </section>
+
+  <section class="archive">
+
+    <div class="presentation">
+
+      <div class="presentation-top">
+        <span>Selected Project</span>
+        <span class="active-number" id="selectedNumber">01 / 16</span>
+      </div>
+
+      <div class="artwork" id="artwork">
+
+        <img
+          id="projectImage"
+          src="https://images.squarespace-cdn.com/content/v1/67fb991ef80390654b714865/1744541989245-5TNP4JD74BRZWWM93U21/JACKFERVER.jpg"
+          alt="Jack Ferver — My Town"
+        >
+
+        <div class="artwork-graphic" id="artworkGraphic" style="display:none">
+          <div class="graphic-number" id="graphicNumber">JF / 01</div>
+          <div class="graphic-title" id="graphicTitle">MY<br><span>TOWN.</span></div>
+          <div class="graphic-bottom">
+            <span>JACK FERVER</span>
+            <span id="graphicYear">2025</span>
+          </div>
+          <div class="graphic-mark">JF</div>
+        </div>
+
+        <div class="artwork-overlay">
+          <span id="imageLabel">MY TOWN / 2025</span>
+          <span>JACK FERVER</span>
+        </div>
+
+      </div>
+
+      <div class="project-information">
+
+        <div>
+          <h2 id="projectTitle">MY TOWN.</h2>
+
+          <p class="project-description" id="projectDescription">
+            A queer departure from Thornton Wilder's Our Town.
+          </p>
+
+          <a class="project-action" id="projectLink" href="mytown.html">
+            VIEW PROJECT <span>↗</span>
+          </a>
+        </div>
+
+        <div class="project-information-right">
+          <div id="projectYear">2025</div>
+          <div id="projectType">Performance</div>
+          <div id="projectIndex">JF / 001</div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="list-column">
+
+      <div class="list-heading">
+        <span>Complete Archive</span>
+        <span>16 Works</span>
+      </div>
+
+      <div class="project-list" id="projectList">
+
+        <button class="project-item active"
+          data-title="My Town"
+          data-year="2025"
+          data-type="Performance"
+          data-image="https://images.squarespace-cdn.com/content/v1/67fb991ef80390654b714865/1744541989245-5TNP4JD74BRZWWM93U21/JACKFERVER.jpg"
+          data-url="mytown.html"
+          data-description="A queer departure from Thornton Wilder's Our Town.">
+          <span class="num">01</span>
+          <span>
+            <span class="project-name">My Town</span>
+            <span class="project-year">2025 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="Nowhere Apparent"
+          data-year="2023"
+          data-type="Film"
+          data-url="https://www.jackferver.com/nowhereapparent"
+          data-description="Film / Performance / 2023">
+          <span class="num">02</span>
+          <span>
+            <span class="project-name">Nowhere Apparent</span>
+            <span class="project-year">2023 / Film</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="Good Night"
+          data-year="2020"
+          data-type="Film"
+          data-url="https://www.jackferver.com/goodnight"
+          data-description="Film / Performance / 2020">
+          <span class="num">03</span>
+          <span>
+            <span class="project-name">Good Night</span>
+            <span class="project-year">2020 / Film</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="Everything Is Imaginable"
+          data-year="2018"
+          data-type="Performance"
+          data-url="https://www.jackferver.com/everythingisimaginable"
+          data-description="Performance / 2018">
+          <span class="num">04</span>
+          <span>
+            <span class="project-name">Everything Is Imaginable</span>
+            <span class="project-year">2018 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="I Want You To Want Me"
+          data-year="2016"
+          data-type="Performance"
+          data-url="https://www.jackferver.com/iwantyoutowantme"
+          data-description="Performance / 2016">
+          <span class="num">05</span>
+          <span>
+            <span class="project-name">I Want You To Want Me</span>
+            <span class="project-year">2016 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="Night Light Bright Light"
+          data-year="2015"
+          data-type="Performance"
+          data-url="https://www.jackferver.com/nightlightbrightlight"
+          data-description="Performance / 2015">
+          <span class="num">06</span>
+          <span>
+            <span class="project-name">Night Light Bright Light</span>
+            <span class="project-year">2015 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="Chambre"
+          data-year="2014"
+          data-type="Performance"
+          data-url="https://www.jackferver.com/chambre"
+          data-description="Performance / 2014">
+          <span class="num">07</span>
+          <span>
+            <span class="project-name">Chambre</span>
+            <span class="project-year">2014 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="All Of A Sudden"
+          data-year="2013"
+          data-type="Performance"
+          data-url="https://www.jackferver.com/allofasudden"
+          data-description="Performance / 2013">
+          <span class="num">08</span>
+          <span>
+            <span class="project-name">All Of A Sudden</span>
+            <span class="project-year">2013 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="Mon, Ma, Mes"
+          data-year="2012"
+          data-type="Performance"
+          data-url="https://www.jackferver.com/monmames"
+          data-description="Performance / 2012">
+          <span class="num">09</span>
+          <span>
+            <span class="project-name">Mon, Ma, Mes</span>
+            <span class="project-year">2012 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="Two Alike"
+          data-year="2011"
+          data-type="Performance"
+          data-url="https://www.jackferver.com/twoalike"
+          data-description="Performance / 2011">
+          <span class="num">10</span>
+          <span>
+            <span class="project-name">Two Alike</span>
+            <span class="project-year">2011 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="Me, Michelle"
+          data-year="2011"
+          data-type="Performance"
+          data-url="https://www.jackferver.com/memichelle"
+          data-description="Performance / 2011">
+          <span class="num">11</span>
+          <span>
+            <span class="project-name">Me, Michelle</span>
+            <span class="project-year">2011 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="Rumble Ghost"
+          data-year="2010"
+          data-type="Performance"
+          data-url="https://www.jackferver.com/rumbleghost"
+          data-description="Performance / 2010">
+          <span class="num">12</span>
+          <span>
+            <span class="project-name">Rumble Ghost</span>
+            <span class="project-year">2010 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="A Movie Star Needs A Movie"
+          data-year="2009"
+          data-type="Performance"
+          data-url="https://www.jackferver.com/amoviestarneedsamovie"
+          data-description="Performance / 2009">
+          <span class="num">13</span>
+          <span>
+            <span class="project-name">A Movie Star Needs A Movie</span>
+            <span class="project-year">2009 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="Death Is Certain"
+          data-year="2009"
+          data-type="Performance"
+          data-url="https://www.jackferver.com/deathiscertain"
+          data-description="Performance / 2009">
+          <span class="num">14</span>
+          <span>
+            <span class="project-name">Death Is Certain</span>
+            <span class="project-year">2009 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="I'm Trying To Hear Myself"
+          data-year="2008"
+          data-type="Performance"
+          data-url="https://www.jackferver.com/imtryingtohearmyself"
+          data-description="Performance / 2008">
+          <span class="num">15</span>
+          <span>
+            <span class="project-name">I'm Trying To Hear Myself</span>
+            <span class="project-year">2008 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-item"
+          data-title="Meat"
+          data-year="2008"
+          data-type="Performance"
+          data-url="https://www.jackferver.com/meat"
+          data-description="Performance / 2008">
+          <span class="num">16</span>
+          <span>
+            <span class="project-name">Meat</span>
+            <span class="project-year">2008 / Performance</span>
+          </span>
+          <span class="arrow">↗</span>
+        </button>
+
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="archive-footer">
+    <span>JACK FERVER / SELECTED WORKS</span>
+    <span><strong>16</strong> PROJECTS / 2008—2025</span>
+  </footer>
+
+</main>
+
+<script>
+/* PROJECT ARCHIVE INTERACTION */
+
+const projectItems = document.querySelectorAll(".project-item");
+
+const artwork = document.getElementById("artwork");
+const projectImage = document.getElementById("projectImage");
+const artworkGraphic = document.getElementById("artworkGraphic");
+
+const projectTitle = document.getElementById("projectTitle");
+const projectDescription = document.getElementById("projectDescription");
+const projectYear = document.getElementById("projectYear");
+const projectType = document.getElementById("projectType");
+const projectIndex = document.getElementById("projectIndex");
+const projectLink = document.getElementById("projectLink");
+
+const selectedNumber = document.getElementById("selectedNumber");
+const imageLabel = document.getElementById("imageLabel");
+
+const graphicNumber = document.getElementById("graphicNumber");
+const graphicTitle = document.getElementById("graphicTitle");
+const graphicYear = document.getElementById("graphicYear");
+
+function makeGraphicTitle(title) {
+  const words = title.toUpperCase().split(" ");
+
+  if (words.length === 1) {
+    return `${words[0]}<span>.</span>`;
+  }
+
+  if (words.length === 2) {
+    return `${words[0]}<span>${words[1]}.</span>`;
+  }
+
+  const split = Math.ceil(words.length / 2);
+
+  return `${words.slice(0, split).join(" ")}<span>${words.slice(split).join(" ")}.</span>`;
+}
+
+function selectProject(item) {
+  const title = item.dataset.title;
+  const year = item.dataset.year;
+  const type = item.dataset.type;
+  const image = item.dataset.image || "";
+  const url = item.dataset.url;
+  const description = item.dataset.description;
+
+  const number = item.querySelector(".num").textContent;
+
+  projectTitle.textContent = title.toUpperCase() + ".";
+  projectDescription.textContent = description;
+  projectYear.textContent = year;
+  projectType.textContent = type;
+  projectIndex.textContent = "JF / " + number;
+  selectedNumber.textContent = number + " / 16";
+  imageLabel.textContent = title.toUpperCase() + " / " + year;
+
+  projectLink.href = url;
+
+  /* Local project pages stay on this site.
+     Existing external project links open in a new tab. */
+  const isLocalPage = url && !url.startsWith("http");
+
+  if (isLocalPage) {
+    projectLink.removeAttribute("target");
+    projectLink.removeAttribute("rel");
+  } else {
+    projectLink.target = "_blank";
+    projectLink.rel = "noopener";
+  }
+
+  graphicNumber.textContent = "JF / " + number;
+  graphicTitle.innerHTML = makeGraphicTitle(title);
+  graphicYear.textContent = year;
+
+  projectItems.forEach(button => {
+    button.classList.remove("active");
+  });
+
+  item.classList.add("active");
+
+  if (image) {
+    projectImage.src = image;
+    projectImage.alt = title + " — Jack Ferver";
+    projectImage.style.display = "block";
+    artworkGraphic.style.display = "none";
+    artwork.classList.remove("no-image");
+  } else {
+    projectImage.style.display = "none";
+    artworkGraphic.style.display = "flex";
+    artwork.classList.add("no-image");
+  }
+}
+
+projectItems.forEach(item => {
+  item.addEventListener("click", () => {
+    selectProject(item);
+  });
+});
+
+/* Initialize the first project and its local link. */
+if (projectItems.length) {
+  selectProject(projectItems[0]);
+}
+</script>
+
+<!-- LOAD SHARED NAVIGATION -->
+
+<script>
+(async function () {
+  const container = document.getElementById("sharedNavigation");
+
+  try {
+    const response = await fetch("navigation.html");
+
+    if (!response.ok) {
+      throw new Error("Could not load navigation.html");
+    }
+
+    container.innerHTML = await response.text();
+
+    const navigationScript = document.createElement("script");
+    navigationScript.src = "navigation.js";
+
+    navigationScript.onload = function () {
+      const siteScript = document.createElement("script");
+      siteScript.src = "script.js";
+      document.body.appendChild(siteScript);
+    };
+
+    document.body.appendChild(navigationScript);
+
+  } catch (error) {
+    console.error("Navigation could not be initialized:", error);
+  }
+})();
+</script>
+
+</body>
+</html>
